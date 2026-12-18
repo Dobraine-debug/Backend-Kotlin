@@ -123,17 +123,17 @@ med att kommunicera och skicka rätt kommandon till databasen.
   exempel från programmet:
 
     @Service
-    class BookingService(repository: SeatRepository) {
-        fun isSeatFree(row: Char, num: Int, repository: SeatRepository) : Boolean {
-            val checkSeat : Seat = TheaterService(repository).find(row, num)
-            if(checkSeat != null){
-                return true
-            }
-            else{
-                return false
+        class BookingService(repository: SeatRepository) {
+            fun isSeatFree(row: Char, num: Int, repository: SeatRepository) : Boolean {
+                val checkSeat : Seat = TheaterService(repository).find(row, num)
+                if(checkSeat != null){
+                    return true
+                }
+                else{
+                    return false
+                }
             }
         }
-    }
 
 I det här fallet innebär null att den eftersökta platsen inte är ledig och
 metoden använder inte checkSeat till något annat än att kontrollera om den är
