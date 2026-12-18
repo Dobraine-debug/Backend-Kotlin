@@ -1,4 +1,5 @@
 **Del 1**
+
 **1:** 
 Enkelt uttryckt så funkar MainController som en slags knytpunkt mellan modellen,
 vyn och de olika tjänsterna. Genom @GetMapping så kopplar den ihop rätt vy med
@@ -97,6 +98,7 @@ Koden efter ändringar:
     }
 
 **Del 2**
+
 **1:** 
 Både Hibernate JPA och Entities hanterar kommunikationen mellan programmet och
 databasen så att Spring Boot kan använda sig av objekt istället för att behöva
@@ -122,18 +124,18 @@ med att kommunicera och skicka rätt kommandon till databasen.
 - Man kan kontrollera för värdet innan man använder variabeln till något. Ett
   exempel från programmet:
 
-    @Service
-        class BookingService(repository: SeatRepository) {
-            fun isSeatFree(row: Char, num: Int, repository: SeatRepository) : Boolean {
-                val checkSeat : Seat = TheaterService(repository).find(row, num)
-                if(checkSeat != null){
-                    return true
-                }
-                else{
-                    return false
-                }
-            }
-        }
+      @Service
+          class BookingService(repository: SeatRepository) {
+              fun isSeatFree(row: Char, num: Int, repository: SeatRepository) : Boolean {
+                  val checkSeat : Seat = TheaterService(repository).find(row, num)
+                  if(checkSeat != null){
+                      return true
+                  }
+                  else{
+                      return false
+                  }
+              }
+          }
 
 I det här fallet innebär null att den eftersökta platsen inte är ledig och
 metoden använder inte checkSeat till något annat än att kontrollera om den är
