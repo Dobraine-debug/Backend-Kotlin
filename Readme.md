@@ -6,6 +6,7 @@ Simply run *Start\_linux* or *Start\_windows* depending on the operative system.
 
 
 **TESTING FUNCTIONALITY**
+
 The code has been somewhat modified to properly test all functionalities. Once
 the service is running, go to http://localhost:8080/bootstrap. This will create
 the rows in the database. To avoid duplicates, the service will now also check
