@@ -36,10 +36,21 @@
 
         <input type="submit" value="Check availability"/>
     </p>
-
-    <p th:text="*{result}"></p>
-
 </form>
+    <p th:text="${bean.result}"></p>
+    <div th:if="${seat}">
+        <p>Book seat <span th:text="${seat.row}"></span>:<span th:text="${seat.num}"></span>?</p>
+    <form th:action="@{/bookSeat}"
+          th:object="${seat}"
+          method="POST">
+        <input type="hidden" th:value="${seat.row}" name="row">
+        <input type="hidden" th:value="${seat.num}" name="num">
+        <input type="submit" value="Book"/>
+    </form>
+    </div>
+    <p th:if="${booked}">Seat booked!</p>
+
+
 
 </body>
 </html>

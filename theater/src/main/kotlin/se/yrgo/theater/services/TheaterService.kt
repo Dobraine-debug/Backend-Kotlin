@@ -47,8 +47,8 @@ class TheaterService(val repository: SeatRepository) {
     val seats
         get() = hiddenSeats.toList()
 
-    fun find(row: Char, num:Int) :Seat{
-        val foundSeat :Seat = repository.findByRowAndNum(row, num)
+    fun find(row: Char, num:Int) :Seat?{
+        val foundSeat :Seat? = repository.findByRowAndNum(row, num)
         return foundSeat
     }
 }
